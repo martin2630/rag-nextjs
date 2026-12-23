@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import type { Prisma } from '@/src/generated/prisma/client';
+import type { Prisma } from '@/generated/prisma/client';
 import { chunkText, hashContent, normalizeText } from './chunker';
 import { prisma } from '../prisma';
 import { embedDocuments } from './embeddings';
