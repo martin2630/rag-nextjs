@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  serverExternalPackages: [
+    '@langchain/textsplitters',
+    '@langchain/core',
+    'langsmith',
+    'unpdf',
+  ],
   experimental: {
     agentFeedback: true,
   },
