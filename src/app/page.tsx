@@ -61,6 +61,7 @@ export default function Home() {
             rel="noopener noreferrer"
           >
             Documentation
+            staging
           </a>
         </div>
       </main>
