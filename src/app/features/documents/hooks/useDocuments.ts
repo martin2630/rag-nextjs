@@ -27,7 +27,7 @@ export function useDocuments() {
   }, []);
 
   useEffect(() => {
-    void reload();
+    reload();
   }, [reload]);
 
   // Valida el PDF en cliente antes de enviarlo al servidor

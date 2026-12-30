@@ -9,7 +9,8 @@ interface ChatMessageBubbleProps {
   message: UIMessage<ChatMessageMetadata>;
 }
 
-export function ChatMessageBubble({ message }: ChatMessageBubbleProps) {
+const ChatMessageBubble = ({ message }: ChatMessageBubbleProps) => {
+  console.log(message)
   const isUser = message.role === 'user';
   const meta = message.metadata;
 
@@ -45,3 +46,4 @@ export function ChatMessageBubble({ message }: ChatMessageBubbleProps) {
     </div>
   );
 }
+export default ChatMessageBubble

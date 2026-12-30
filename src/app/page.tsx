@@ -1,5 +1,6 @@
-import { RagChatPanel } from "./features/chats/components/RagChatPanel";
-import { PdfUploadPanel } from "./features/documents/components/PdfUploadPanel";
+// import { RagChatPanel } from "./features/_chats/components/RagChatPanel";
+import RagChatPanel  from "./features/chats/components/RagChatPanel";
+import PdfUploadPanel from "./features/documents/components/PdfUploadPanel";
 
 export default function HomePage() {
   return (

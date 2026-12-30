@@ -1,24 +1,22 @@
-'use client';
+'use client'
 
-import { Loader2 } from 'lucide-react';
-import { useDocuments } from '../hooks/useDocuments';
-import { DocumentCard } from './DocumentCard';
-import { PdfDropzone } from './PdfDropzone';
+import React from 'react'
+import { Loader2 } from 'lucide-react'
+import DocumentCard from './DocumentCard'
+import { useDocuments } from '../hooks/useDocuments'
+import PdfDropzone from './PdfDropzone'
 
-export function PdfUploadPanel() {
-  const { documents, loading, uploading, feedback, error, handleUpload, handleDelete } =
-    useDocuments();
+const PdfUploadPanel = () => {
+  const {documents, feedback, error, uploading, loading, handleDelete, handleUpload} = useDocuments()
 
   return (
-    <aside className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+    <div className='flex cursor-pointer flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-xs'>
       <div>
-        <h2 className="text-base font-semibold text-slate-900">Documentos PDF</h2>
-        <p className="mt-1 text-xs text-slate-500">
-          Sube tus PDFs para extraer texto, generar chunks y vectorizarlos en Neon.
-        </p>
+        <h2 className='text-base font-semibold text-slate-900'>Documents PDF</h2>
+        <p className='text-slate-500 mt-1 text-xs'>Sube tus PDFs para extraer texto, generar chunks у vectorizarlos en Neon</p>
       </div>
-
-      <PdfDropzone uploading={uploading} onSelectFile={handleUpload} />
+      
+      <PdfDropzone onSelectFile={handleUpload} uploading={uploading} />
 
       {feedback && (
         <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-700">
@@ -32,9 +30,8 @@ export function PdfUploadPanel() {
         </div>
       )}
 
-      <div className="flex-1 space-y-2 overflow-y-auto">
-        <div className="text-xs font-medium text-slate-500">Indexados ({documents.length})</div>
-
+      <div className='flex-1 space-y-2 overflow-y-auto'>
+        <p className='text-xs font-medium text-slate-500'>Indexados ({documents.length})</p>
         {loading ? (
           <div className="flex items-center gap-2 py-4 text-xs text-slate-500">
             <Loader2 className="h-4 w-4 animate-spin" /> Cargando documentos...
@@ -49,6 +46,8 @@ export function PdfUploadPanel() {
           ))
         )}
       </div>
-    </aside>
-  );
+    </div>
+  )
 }
+
+export default PdfUploadPanel
