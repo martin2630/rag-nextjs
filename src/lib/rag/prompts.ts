@@ -28,8 +28,9 @@ export function buildGroundedSystemPrompt(chunks: SimilarChunkRow[]): string {
 RULES:
 1. Answer ONLY using the facts in the CONTEXT below.
 2. Cite your sources inline using [1], [2], etc. right after each claim.
-3. If the CONTEXT is "NO_CONTEXT_FOUND" or does not contain the answer, say clearly: "No encontré información suficiente en los PDFs subidos para responder eso." Do NOT invent anything.
-4. Respond in the same language as the user's question.
+3. Documents (such as CVs/resumes) may not use explicit labels like "Name:" or "Work Experience:". Extract details like the person's name from the document header or work experience from roles, companies, and dates strictly from the text in CONTEXT.
+4. If the CONTEXT is "NO_CONTEXT_FOUND" or genuinely does not contain the answer, say clearly: "No encontré información suficiente en los PDFs subidos para responder eso." Do NOT invent anything.
+5. Respond in the same language as the user's question.
 
 CONTEXT:
 ${context}`;

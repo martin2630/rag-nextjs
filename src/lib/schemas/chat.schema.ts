@@ -7,5 +7,5 @@ import { z } from 'zod';
  */
 export const chatRequestSchema = z.object({
   messages: z.array(z.any()).min(1, 'At least one message is required'),
-  topK: z.number().int().min(1).max(10).default(5),
+  topK: z.number().int().min(1).max(10).default(8),
 });
